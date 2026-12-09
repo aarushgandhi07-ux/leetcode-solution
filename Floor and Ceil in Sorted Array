@@ -1,0 +1,42 @@
+class Solution {
+public:
+    vector<int> getFloorAndCeil(vector<int> nums, int x) {
+
+        vector<int> ans;
+        int ceil=-1;
+        int floor=-1;
+        int count=0;
+
+        for(int i=0;i<nums.size();i++){
+
+            if(nums[i]<=x){
+
+                ceil=nums[i];
+                count++;
+            }
+        }
+        
+        if(ceil==x){
+
+            floor=ceil;
+        }
+
+        else{
+
+            if(count==nums.size()){
+
+                floor=-1;
+            }
+
+            else{
+
+                floor=nums[count];
+            }
+        }
+
+        ans.push_back(ceil);
+        ans.push_back(floor);
+
+        return ans;
+    }
+};
