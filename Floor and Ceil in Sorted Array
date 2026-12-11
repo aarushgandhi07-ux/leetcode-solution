@@ -1,42 +1,61 @@
 class Solution {
 public:
-    vector<int> getFloorAndCeil(vector<int> nums, int x) {
 
-        vector<int> ans;
-        int ceil=-1;
-        int floor=-1;
-        int count=0;
+    int floor1(vector<int>& nums, int x) {
 
-        for(int i=0;i<nums.size();i++){
+        int low = 0;
+        int high = nums.size()-1;
+        int ans = -1;
 
-            if(nums[i]<=x){
+        while(low <= high) {
 
-                ceil=nums[i];
-                count++;
-            }
-        }
-        
-        if(ceil==x){
+            int mid = low + (high-low)/2;
 
-            floor=ceil;
-        }
+            if(nums[mid] <= x) {
 
-        else{
-
-            if(count==nums.size()){
-
-                floor=-1;
+                ans = nums[mid];
+                low = mid+1;
             }
 
-            else{
+            else {
 
-                floor=nums[count];
+                high = mid-1;
             }
         }
-
-        ans.push_back(ceil);
-        ans.push_back(floor);
 
         return ans;
+    }
+
+    int ceil1(vector<int>& nums, int x) {
+
+        int low = 0;
+        int high = nums.size()-1;
+        int ans = -1;
+
+        while(low <= high) {
+
+            int mid = low + (high-low)/2;
+
+            if(nums[mid] >= x) {
+
+                ans = nums[mid];
+                high = mid-1;
+            }
+
+            else {
+
+                low = mid+1;
+            }
+        }
+
+        return ans;
+    }
+
+    vector<int> getFloorAndCeil(vector<int> nums, int x) {
+
+        int floor = floor1(nums,x);
+        int ceil = ceil1(nums,x);
+
+        return {floor,ceil};
     }
 };
