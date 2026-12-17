@@ -20,6 +20,6 @@ public:
             }
         }
 
-        return low;
+        return -1;
     }
 };
