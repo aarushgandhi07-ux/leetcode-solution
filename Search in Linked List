@@ -1,0 +1,22 @@
+class Solution {
+public:
+    bool searchKey(ListNode* head, int key) {
+        
+        ListNode* temp=head;
+
+        while(temp!=NULL && temp->val!=key){
+
+            temp=temp->next;
+        }
+
+        if(temp==NULL){
+
+            return false;
+        }
+
+        else{
+
+            return true;
+        }
+    }
+};
