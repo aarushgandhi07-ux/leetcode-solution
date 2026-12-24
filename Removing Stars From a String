@@ -1,0 +1,31 @@
+class Solution {
+public:
+    string removeStars(string s) {
+        
+        string ans="";
+        stack<char> st;
+
+        for(int a=0;a<s.size();a++){
+
+            if(s[a]!='*'){
+
+                st.push(s[a]);
+            }
+
+            else{
+
+                st.pop();
+            }
+        }
+
+        while(!st.empty()){
+
+            ans+=st.top();
+            st.pop();
+        }
+
+        reverse(ans.begin(),ans.end());
+
+        return ans;
+    }
+};
