@@ -1,0 +1,19 @@
+class Solution {
+public:
+    int getLength(ListNode* head) {
+        
+        if(head==NULL) return 0;
+
+        ListNode* temp=head;
+        int count=1;
+
+        while(temp->next!=NULL){
+
+            count++;
+            temp=temp->next;
+            
+        }
+
+        return count;
+    }
+};
