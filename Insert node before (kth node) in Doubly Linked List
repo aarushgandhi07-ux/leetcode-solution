@@ -1,0 +1,47 @@
+/**
+class ListNode
+{
+ * Definition for doubly-linked list.
+ *  public:
+ *      int data;
+ *      ListNode *prev;
+ *      ListNode *next;
+ *      ListNode() : data(0), prev(nullptr), next(nullptr) {}
+ *      ListNode(int x) : data(x), prev(nullptr), next(nullptr) {}
+ *      ListNode(int x, ListNode *prev, ListNode *next) : data(x), prev(prev), next(next) {}
+};
+*/
+
+class Solution {
+public:
+    ListNode* insertBeforeKthPosition(ListNode* head, int X, int K) {
+        
+        if(K<=0) return head;
+
+        ListNode* temp=head;
+        ListNode* newnode=new ListNode(X);
+        if(head==NULL) return newnode;
+
+        if(K==1){
+
+            temp->prev=newnode;
+            newnode->next=temp;
+            head=newnode;
+
+            return head;
+        }
+
+        int count=K-2;
+        while((count)--){
+
+            temp=temp->next;            
+        }
+
+        temp->next->prev=newnode;
+        newnode->next=temp->next;
+        temp->next=newnode;
+        newnode->prev=temp;
+        
+        return head;
+    }
+};
