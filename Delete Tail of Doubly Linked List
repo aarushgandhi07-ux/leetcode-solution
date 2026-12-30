@@ -1,0 +1,46 @@
+/**
+class ListNode
+{
+ * Definition for doubly-linked list.
+ *  public:
+ *      int data;
+ *      ListNode *prev;
+ *      ListNode *next;
+ *      ListNode() : data(0), prev(nullptr), next(nullptr) {}
+ *      ListNode(int x) : data(x), prev(nullptr), next(nullptr) {}
+ *      ListNode(int x, ListNode *prev, ListNode *next) : data(x), prev(prev), next(next) {}
+};
+*/
+
+class Solution {
+public:
+    ListNode *deleteTail(ListNode *&head) {
+        
+        if(head==NULL)  return head;
+
+        ListNode* temp=head;
+        ListNode* temp1=NULL;
+        if(temp->next==NULL) return NULL;
+
+        while(temp->next!=NULL){
+            
+            temp1=temp;
+            temp=temp->next;
+        }
+
+
+        temp->prev=NULL;
+        if(temp1!=NULL){
+
+            temp1->next=NULL;
+        }
+        
+        else{
+
+            head=NULL;
+        }
+        delete temp;
+
+        return head;
+    }
+};
