@@ -1,0 +1,32 @@
+/*
+class ListNode {
+public:
+    int data;
+    ListNode* prev;
+    ListNode* next;
+
+    ListNode(int val) : data(val), prev(nullptr), next(nullptr) {}
+};
+*/
+
+class Solution {
+public:
+    ListNode* reverseDLL(ListNode* head) {
+        
+        ListNode* temp=head;
+        ListNode* prev=NULL;
+        ListNode* next=NULL;
+
+        while(temp!=NULL){
+
+            next=temp->next;
+            temp->next=prev;
+            temp->prev=next;
+            prev=temp;
+            temp=next;
+        }
+
+        return prev;
+
+    }
+};
