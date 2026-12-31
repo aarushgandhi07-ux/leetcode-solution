@@ -1,0 +1,74 @@
+class Solution {
+public:
+    Node* segregate(Node* head) {
+        
+        Node* zeroHead=NULL;
+        Node* zeroTail=NULL;
+        Node* oneHead=NULL;
+        Node* oneTail=NULL;
+        Node* twoHead=NULL;
+        Node* twoTail=NULL;
+
+        Node* temp=head;
+
+        while(temp!=NULL){
+
+            Node* nextNode=temp->next;
+            temp->next=NULL;
+
+            if(temp->data==0){
+
+                if(zeroHead==NULL){
+                    zeroHead=temp;
+                }
+                else{
+                    zeroTail->next=temp;
+                }
+
+                zeroTail=temp;
+            }
+
+            else if(temp->data==1){
+
+                if(oneHead==NULL){
+                    oneHead=temp;
+                }
+                else{
+                    oneTail->next=temp;
+                }
+
+                oneTail=temp;
+            }
+
+            else{
+
+                if(twoHead==NULL){
+                    twoHead=temp;
+                }
+                else{
+                    twoTail->next=temp;
+                }
+
+                twoTail=temp;
+            }
+
+            temp=nextNode;
+        }
+
+        if(oneTail!=NULL){
+            oneTail->next=twoHead;
+        }
+        else{
+            oneHead=twoHead;
+        }
+
+        if(zeroTail!=NULL){
+            zeroTail->next=oneHead;
+        }
+        else{
+            zeroHead=oneHead;
+        }
+
+        return zeroHead;
+    }
+};
