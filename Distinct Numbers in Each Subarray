@@ -1,0 +1,34 @@
+class Solution {
+public:
+    vector<int> countDistinct(vector<int> &arr, int k) {
+        
+        unordered_map<int,int> mp;
+        vector<int> ans;
+
+        int left=0;
+        int right=0;
+
+        for(int i=0;i<k;i++){
+
+            mp[arr[right]]++;
+            right++;
+        }
+
+        ans.push_back(mp.size());
+
+        while(right!=arr.size()){
+
+            mp[arr[left]]--;
+            mp[arr[right]]++;
+
+            if(mp[arr[left]]==0) mp.erase(arr[left]);
+
+            left++;
+            right++;
+
+            ans.push_back(mp.size());
+        }
+
+        return ans;
+    }
+};
