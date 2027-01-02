@@ -1,0 +1,36 @@
+class Solution {
+public:
+    ListNode *addOne(ListNode *head) {
+
+        ListNode* temp=head;
+        ListNode* last=NULL;
+
+        while(temp!=NULL){
+
+            if(temp->data!=9){
+                last=temp;
+            }
+
+            temp=temp->next;
+        }
+
+        if(last==NULL){
+
+            last=new ListNode(0);
+            last->next=head;
+            head=last;
+        }
+
+        last->data++;
+
+        temp=last->next;
+
+        while(temp!=NULL){
+
+            temp->data=0;
+            temp=temp->next;
+        }
+
+        return head;
+    }
+};
